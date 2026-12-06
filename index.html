@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="奶蛋是一只会在桌面上蹦跶的小宠物。">
+<title>奶蛋桌宠</title>
+<style>
+:root{color-scheme:light;font:17px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#faf4e8;color:#302622}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:620px;margin:0 auto;padding:46px 22px 30px}
+header{text-align:center}
+img{width:min(152px,42vw);height:auto;display:block;margin:0 auto}
+h1{font-size:clamp(2.6rem,11vw,4rem);line-height:1.1;margin:12px 0 8px;letter-spacing:.06em}
+.tag{font-size:1.13rem;margin:0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px auto 8px}
+.btn,button{display:inline-block;font:inherit;font-weight:650;padding:10px 17px;min-height:44px;border-radius:26px;border:1px solid #734638;text-decoration:none;cursor:pointer}
+.btn{background:#734638;color:#fff}
+button{background:#fffaf3;color:#593527}
+:focus-visible{outline:3px solid #974720;outline-offset:4px}
+a{color:#5e3425}
+.small{font-size:.9rem;color:#63534b}
+section,details{background:#fffaf3;padding:16px 20px;border:1px solid #e4d5c7;border-radius:22px;margin-top:16px}
+h2,summary{margin:0;font-size:1.1rem;font-weight:700}
+summary{cursor:pointer}
+p{margin:6px 0 10px}
+textarea{display:block;width:100%;font:inherit;font-size:.95rem;background:#fff;color:#302622;border:1px solid #b4a094;padding:12px;border-radius:12px;resize:vertical;margin:10px 0}
+footer{text-align:center;margin-top:22px}
+</style>
+</head>
+<body><main>
+<header>
+<img src="naidan.png" alt="奶蛋">
+<h1>奶蛋</h1>
+<p class="tag">一只会在桌面上蹦跶的小宠物。</p>
+<div class="actions"><a class="btn" id="download" href="https://github.com/dddzzz123-dz/naidan/releases/latest">下载 Windows 版</a><button id="agent" type="button">让 Agent 帮装</button></div>
+<p class="small">会看你的鼠标，陪你敲键盘，偶尔戴上耳机听歌。</p>
+</header>
+<details id="help">
+<summary>让你电脑上的 Agent 帮装</summary>
+<p class="small">把这段话给能操作你电脑的 Agent。网页不会替你安装。</p>
+<label for="prompt" class="small">安装指令</label>
+<textarea id="prompt" rows="5" readonly>请帮我安装 Windows 公开版奶蛋。只从 https://github.com/dddzzz123-dz/naidan/releases/latest 下载该发行版的 Naidan-Windows 安装包。请核对发布者仓库、版本和发行页的 SHA-256（如果有），运行前告诉我你找到了什么并等我确认。不需要管理员权限；不要关闭安全防护、修改安全设置或绕过系统警告。如果系统拦截，请停下来告诉我。</textarea>
+<button id="copy" type="button">复制指令</button> <span id="result" role="status" class="small"></span>
+</details>
+<section><h2>Windows</h2><p>下载安装包，打开后按提示安装。右键奶蛋就能进设置或静音。</p></section>
+<section><h2>macOS</h2><p>公开下载还没上线。第一次打开若有安全提示，请参照 <a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a>。</p></section>
+<footer class="small"><a href="https://github.com/dddzzz123-dz/naidan">GitHub</a> · <a href="https://github.com/dddzzz123-dz/naidan/releases/latest">版本与下载</a></footer>
+</main>
+<script>
+const help=document.querySelector('#help'), promptBox=document.querySelector('#prompt'), result=document.querySelector('#result');
+document.querySelector('#agent').addEventListener('click',()=>{help.open=true;promptBox.focus();});
+document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(promptBox.value);result.textContent='已复制';}catch{promptBox.focus();promptBox.select();result.textContent='已选中，请手动复制';}});
+fetch('https://api.github.com/repos/dddzzz123-dz/naidan/releases/latest',{credentials:'omit'})
+.then(r=>r.ok?r.json():null)
+.then(r=>{const a=r?.assets?.find(x=>/^Naidan-Windows-.*\.exe$/i.test(x.name));if(a&&a.browser_download_url.startsWith('https://github.com/dddzzz123-dz/naidan/releases/download/')) document.querySelector('#download').href=a.browser_download_url;})
+.catch(()=>{});
+</script>
+</body></html>
