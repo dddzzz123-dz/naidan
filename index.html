@@ -3,115 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151221">
-<meta name="description" content="奶蛋，一只会在桌面蹦跶的小宠物。">
-<title>奶蛋 · 桌面小宠物</title>
+<meta name="theme-color" content="#2c284d">
+<meta name="description" content="奶蛋桌宠，Windows 与 macOS 下载。">
+<title>奶蛋</title>
 <link rel="icon" type="image/png" href="./pet-still.png">
 <style>
-:root{color-scheme:dark;--bg:#151221;--cream:#fff5df;--sub:#d4c9e1;--yellow:#ffe08d;--lilac:#c7b2ff;--screen:#211b39;--ease:cubic-bezier(.22,1,.36,1);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+:root{color-scheme:dark;--ink:#fff4d9;--mute:#d8cde8;--dock:#201d37ed;--yellow:#ffe39c;--lilac:#d6c8ff;font:16px/1.4 system-ui,"Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 22%,#2a1d44 0,transparent 55%),var(--bg);color:var(--cream);min-height:100svh}
-main{width:min(100% - 34px,635px);margin:auto;padding:clamp(20px,5vh,58px) 0 24px;text-align:center}
-.kicker{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--yellow);font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.28em}
-.kicker::before,.kicker::after{content:"";width:25px;height:1px;background:#a68c63}
-h1{margin:5px 0 0;font-size:clamp(49px,11vw,78px);line-height:1.08;letter-spacing:.09em;padding-left:.09em;font-weight:900}
-.tag{margin:7px 0 17px;color:var(--sub);font-size:clamp(14px,3.5vw,17px)}
-.shell{margin:0 auto;max-width:560px;background:#312743;border:1px solid #5c4c70;border-radius:33px;padding:9px;box-shadow:0 22px 57px #0d0918a0, inset 0 1px 0 #ffffff14}
-.stage{position:relative;display:block;width:100%;height:clamp(242px,43svh,350px);overflow:hidden;isolation:isolate;border:1px solid #7e649d;border-radius:24px;cursor:pointer;font:inherit;color:inherit;background:radial-gradient(ellipse at var(--x,50%) var(--y,54%),#704ca4 0%,#49346e 37%,var(--screen) 77%);touch-action:manipulation}
-.stage::before{position:absolute;content:"";inset:0;z-index:-1;opacity:.28;background-image:linear-gradient(#d6bcff38 1px,transparent 1px),linear-gradient(90deg,#d6bcff38 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse at center,black,transparent 88%)}
-.stage::after{content:"";position:absolute;inset:8px;border:1px solid #e1ceff22;border-radius:19px;pointer-events:none}
-.dot{display:inline-block;width:7px;height:7px;background:#c7fbb1;border-radius:50%;box-shadow:0 0 12px #b7fba272;margin-right:7px}
-.state,.hint{position:absolute;color:#f6e8ff;background:#201631d9;border:1px solid #bea3df55;border-radius:100px;padding:5px 10px;font-size:11px;line-height:1.2}
-.state{top:16px;left:17px;font-family:ui-monospace,monospace;letter-spacing:.16em}
-.hint{bottom:14px;right:16px;color:#f4dfad}
-.spark{position:absolute;color:#ffe8a9;line-height:1;filter:drop-shadow(0 0 10px #ffd58877);pointer-events:none}
-.one{left:15%;top:32%;font-size:27px;animation:twinkle 4s ease-in-out infinite}
-.two{left:77%;top:36%;font-size:21px;animation:twinkle 5.1s ease-in-out -1.6s infinite}
-.three{left:69%;top:18%;font-size:13px;animation:twinkle 3.6s ease-in-out -.8s infinite}
-.four{left:23%;top:66%;font-size:11px;opacity:.65}
-@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.82)}50%{opacity:1;transform:scale(1.15)}}
-.floor{position:absolute;width:min(36%,185px);height:20px;left:50%;bottom:13%;transform:translateX(-50%);border-radius:50%;background:#1b112a95;filter:blur(8px);pointer-events:none}
-.art{position:absolute;inset:0;margin:auto;transform:translateY(-3%);height:99%;width:auto;max-width:96%;aspect-ratio:192/208;object-fit:contain;pointer-events:none;filter:drop-shadow(0 13px 16px #1b0e2c64)}
-.art[hidden],.hint[hidden]{display:none}
-.stage:hover{border-color:#e0c5ff}
-.stage:active{border-color:var(--yellow)}
-.platforms{width:min(100%,560px);margin:19px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.platforms a{display:flex;justify-content:center;align-items:center;gap:9px;min-height:55px;padding:9px 10px;border:1px solid #ffffff42;border-radius:15px;color:#191529;text-decoration:none;font-weight:800;font-size:clamp(14px,3.5vw,17px);box-shadow:0 5px 0 #100c19;transition:transform .24s var(--ease),filter .2s ease}
-.platforms a:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.platforms a:active{transform:translateY(2px)}
+body{margin:0;color:var(--ink);background:#292745}
+main{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 75% 19%,#8b72af63,transparent 36%),radial-gradient(ellipse at 16% 44%,#a05ec354,transparent 55%),linear-gradient(164deg,#262540 0%,#453967 49%,#af7a9c 100%)}
+.wallpaper,.space{position:absolute;inset:0}
+.wallpaper{overflow:hidden;pointer-events:none}
+.moon{position:absolute;top:12%;right:17%;width:clamp(64px,11vw,166px);aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#ffebca,#facaac);box-shadow:0 0 80px #ffd6b84c;opacity:.87}
+.moon::after{content:"";position:absolute;inset:15% 0 8%;background:repeating-linear-gradient(0deg,#edb3b000 0 5px,#e8a6a62e 5px 6px);border-radius:inherit}
+.stars{position:absolute;inset:0;background:radial-gradient(circle at 11% 29%,#ffe2b7 0 2px,transparent 3px),radial-gradient(circle at 24% 15%,#ffefd1 0 1px,transparent 2px),radial-gradient(circle at 45% 28%,#ffeac0 0 2px,transparent 3px),radial-gradient(circle at 50% 10%,#d2b6ef 0 1px,transparent 2px),radial-gradient(circle at 91% 33%,#e8d6ff 0 2px,transparent 3px),radial-gradient(circle at 66% 46%,#f5c5b4 0 1px,transparent 2px),radial-gradient(circle at 37% 49%,#d9c8ff 0 1px,transparent 2px);opacity:.78}
+.hills{position:absolute;bottom:0;width:100%;height:35%;min-height:128px}
+.hills path{vector-effect:non-scaling-stroke}
+.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:3;padding:clamp(15px,3.3vw,34px) clamp(16px,4vw,54px)}
+h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09em;text-shadow:0 3px 28px #221438aa}
+.pause{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#211b39ab;color:var(--ink);border:1px solid #eddffc60;cursor:pointer;font:700 15px/1 system-ui}
+.pause[hidden]{display:none}
+.dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));width:min(calc(100% - 25px),352px);text-align:center;padding:10px 12px 6px;background:var(--dock);border:1px solid #eddaff61;border-radius:24px;box-shadow:0 10px 48px #25193673;backdrop-filter:blur(14px)}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.platforms a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border:1px solid #fff5;border-radius:13px;color:#201832;text-decoration:none;font-weight:810;font-size:clamp(14px,3.5vw,16px);transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
+.platforms a:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.platforms a:active{transform:translateY(1px)}
 .win{background:var(--yellow)}.mac{background:var(--lilac)}
-.platforms svg{width:19px;height:19px;flex:none;fill:currentColor}
-.platforms small{font-size:10px;margin-left:-4px;font-weight:650;opacity:.82}
-.copy{margin-top:12px;min-height:44px;padding:7px 13px;color:var(--sub);background:none;border:0;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#89769f}
-.copy:hover{color:var(--cream)}
-.fallback{width:min(100%,500px);margin:5px 0;padding:8px;font:inherit;color:var(--cream);background:#302641;border:1px solid #89769f;border-radius:9px}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
-footer{margin-top:9px;color:#a79ab9;font-size:11px}
-footer a{color:inherit;text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media(max-width:380px){.platforms{gap:8px}.platforms a{gap:6px}.platforms small{margin:0}.shell{border-radius:28px;padding:6px}.stage{border-radius:22px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.platforms svg{width:17px;height:17px;flex:none;fill:currentColor}
+.platforms small{font-size:10px;font-weight:680}
+.copy{min-height:38px;margin-top:1px;padding:3px 12px;color:var(--mute);border:0;background:none;font:inherit;font-size:13px;cursor:pointer;text-underline-offset:4px}
+.copy:hover{text-decoration:underline;color:var(--ink)}
+.fallback{width:100%;margin:0 0 4px;padding:8px;font:inherit;font-size:12px;color:var(--ink);background:#332a49;border:1px solid #a999ba;border-radius:9px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pet{--pet:clamp(145px,28vw,233px);position:absolute;left:0;top:0;width:var(--pet);height:calc(var(--pet)*1.083333);padding:0;background:transparent;border:0;color:inherit;touch-action:manipulation;cursor:pointer;z-index:2;transform:translate3d(calc(50vw - var(--pet)/2),calc(50svh - var(--pet)/2),0);will-change:transform;border-radius:30%}
+.pet img,.pet canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 9px 13px #21173070)}
+.pet canvas[hidden],.pet img[hidden]{display:none}
+.pet .bubble{position:absolute;left:50%;top:6%;transform:translateX(-50%);pointer-events:none;font:700 14px/1 system-ui;color:#ffe4a7;text-shadow:0 2px 7px #201930}
+.pet .bubble:empty{display:none}
+.pet:focus-visible,.pause:focus-visible,a:focus-visible,.copy:focus-visible{outline:3px solid #ffdf83;outline-offset:4px}
+.shadow{position:absolute;top:0;left:0;width:96px;height:13px;margin-left:-48px;border-radius:50%;pointer-events:none;background:#170e29;filter:blur(7px);opacity:0;z-index:1}
+@media(max-height:550px){.pet{--pet:clamp(112px,23vh,160px)}.top{padding:10px 13px}.dock{bottom:max(8px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<div class="kicker" aria-hidden="true">NAIDAN</div>
-<h1>奶蛋</h1>
-<p class="tag">一只会在桌面上蹦跶的小宠物。</p>
-<div class="shell">
-<button class="stage" id="pet" type="button" aria-label="逗逗奶蛋">
-<span class="state" aria-hidden="true"><span class="dot"></span>在线</span>
-<span class="floor" aria-hidden="true"></span>
-<span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✦</span><span class="spark three" aria-hidden="true">✧</span><span class="spark four" aria-hidden="true">✧</span>
-<img class="art" id="still" src="./pet-still.png" width="192" height="208" alt="" draggable="false">
-<canvas class="art" id="art" width="192" height="208" aria-hidden="true" hidden></canvas>
-<span class="hint" id="hint" aria-hidden="true">点我</span>
+<main id="desktop">
+<div class="wallpaper" aria-hidden="true"><span class="stars"></span><span class="moon"></span>
+<svg class="hills" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#675378" d="M0 151Q170 43 344 124T735 132T1128 100T1440 70V340H0Z"/>
+<path fill="#514167" d="M0 196Q190 133 342 202T730 187T1135 181T1440 146V340H0Z"/>
+<path fill="#3a3154" d="M0 256Q234 192 400 241T740 249T1130 238T1440 209V340H0Z"/>
+</svg></div>
+<header class="top"><h1>奶蛋</h1><button type="button" id="pause" class="pause" title="暂停奶蛋" aria-label="暂停奶蛋" hidden>Ⅱ</button></header>
+<div class="space" id="space">
+<div id="shadow" class="shadow" aria-hidden="true"></div>
+<button class="pet" id="pet" type="button" aria-label="逗逗奶蛋">
+<img id="still" width="192" height="208" src="./pet-still.png" alt="" draggable="false">
+<canvas id="art" width="192" height="208" aria-hidden="true" hidden></canvas>
+<span class="bubble" id="bubble" aria-hidden="true"></span>
 </button>
 </div>
+<div id="dock" class="dock">
 <nav class="platforms" aria-label="下载奶蛋">
-<a id="win" class="win" href="https://github.com/dddzzz123-dz/naidan/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5 11 2v9H2zm10 7.5V1.9L22 0v11zM2 12h9v10L2 20.5zm10 0h10v12l-10-1.8z"/></svg>Windows</a>
+<a class="win" id="win" href="https://github.com/dddzzz123-dz/naidan/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5 11 2v9H2zm10 7.5V1.9L22 0v11zM2 12h9v10L2 20.5zm10 0h10v12l-10-1.8z"/></svg>Windows</a>
 <a class="mac" href="https://github.com/dddzzz123-dz/naidan/releases/tag/macos-v3.0-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 3.8c.6-.7 1.1-1.9 1-3-1 .1-2.2.7-2.9 1.5-.7.8-1.2 1.8-1.1 2.9 1.1.1 2.2-.6 3-1.4zM19.6 12.4c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 7 1.2 9.3.8 1.2 1.8 2.5 3 2.4 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.9-1.1-2.9-4z" transform="translate(-3 1)"/></svg>Mac <small>预览</small></a>
 </nav>
-<button class="copy" id="copy" type="button">复制指令给 Agent</button>
-<span id="announce" role="status" hidden></span>
+<button id="copy" type="button" class="copy">复制指令给 Agent</button>
+<span class="sr" id="announce" role="status"></span>
 <textarea class="fallback" id="fallback" aria-label="安装指令" rows="4" hidden readonly></textarea>
-<footer><a href="https://github.com/dddzzz123-dz/naidan">GitHub</a></footer>
+</div>
 </main>
-<script>
-(() => {
-  const pet=document.querySelector('#pet'), art=document.querySelector('#art'), still=document.querySelector('#still'), label=document.querySelector('#hint');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), ctx=art.getContext('2d');
-  const sheet=new Image(), rows={idle:[0,6],wave:[1,8],jump:[2,5],listen:[3,8]};
-  let hasArt=false, mode='idle', tick=0, action=0, hoverSince=0, started=performance.now(), until=0;
-  const paint=(name,col)=>{const [row,count]=rows[name];ctx.clearRect(0,0,192,208);ctx.drawImage(sheet,(col%count)*192,row*208,192,208,0,0,192,208);};
-  function render(t) {
-    if(!hasArt)return;
-    if(!document.hidden){
-      if(mode!=='idle'&&t>=until){mode='idle';started=t;label.textContent='点我';}
-      const elapsed=t-started, frame=mode==='idle' ? [0,0,0,1,2,3,4,5,0,0,0,0,0,0][Math.floor(elapsed/150)%14] : Math.floor(elapsed/(mode==='wave'?127:mode==='jump'?114:160));
-      const key=mode+':'+frame;
-      if(tick!==key){paint(mode,frame);tick=key;}
-    }
-    if(!reduced.matches) requestAnimationFrame(render);
-  }
-  sheet.onload=()=>{if(!ctx)return;hasArt=true;art.hidden=false;still.hidden=true;paint('idle',0);if(!reduced.matches)requestAnimationFrame(render);};
-  sheet.src='./pet-sprites.webp';
-  function play(which){
-    if(!hasArt){label.textContent='嗨！';return;}
-    if(reduced.matches){paint(which,which==='wave'?2:0);label.textContent='嗨！';return;}
-    mode=which;started=performance.now();until=started+(which==='wave'?1016:which==='jump'?570:2560);
-    label.textContent=which==='wave'?'嗨！':which==='jump'?'嘿咻！':'♫';
-  }
-  pet.addEventListener('click',()=>play(['wave','jump','listen'][action++%3]));
-  pet.addEventListener('pointerenter',e=>{const now=performance.now();if(e.pointerType==='mouse'&&!reduced.matches&&mode==='idle'&&now-hoverSince>2600){hoverSince=now;play('wave');}});
-  pet.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType!=='mouse')return;const r=pet.getBoundingClientRect();pet.style.setProperty('--x',((e.clientX-r.x)/r.width*100).toFixed(1)+'%');pet.style.setProperty('--y',((e.clientY-r.y)/r.height*100).toFixed(1)+'%');});
-  pet.addEventListener('pointerleave',()=>{pet.style.removeProperty('--x');pet.style.removeProperty('--y');});
-  reduced.addEventListener('change',()=>{if(!hasArt)return;mode='idle';started=performance.now();paint('idle',0);if(!reduced.matches)requestAnimationFrame(render);});
-  const copy=document.querySelector('#copy'), fallback=document.querySelector('#fallback'), announce=document.querySelector('#announce');
-  const instruction='请帮我安装奶蛋桌宠。先判断本机是 Windows 还是 macOS，再从 https://dddzzz123-dz.github.io/naidan/ 对应按钮找到公开 GitHub 发布包。核对仓库 dddzzz123-dz/naidan、版本和 SHA-256（如有），把要下载和运行的文件告诉我，等我确认后再操作。不需要管理员权限。遇到系统安全提示就停下说明，不要关闭防护或绕过提示。';
-  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(instruction);fallback.hidden=true;copy.textContent='已复制';announce.hidden=false;announce.style.position='absolute';announce.style.clipPath='inset(50%)';announce.textContent='安装指令已复制';setTimeout(()=>copy.textContent='复制指令给 Agent',1800);}catch{fallback.hidden=false;fallback.value=instruction;fallback.focus();fallback.select();copy.textContent='已选中，手动复制';}});
-  fetch('https://api.github.com/repos/dddzzz123-dz/naidan/releases/latest',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(r=>{const a=r?.assets?.find(x=>/^Naidan-Windows-.*\.exe$/i.test(x.name));if(a?.browser_download_url.startsWith('https://github.com/dddzzz123-dz/naidan/releases/download/')) document.querySelector('#win').href=a.browser_download_url;}).catch(()=>{});
-})();
-</script>
+<script defer src="./desktop-pet.js"></script>
 </body>
 </html>
