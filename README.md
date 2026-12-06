@@ -18,4 +18,4 @@
 
 ### macOS
 
-公开下载还没上线。自己在 Mac 上构建并运行 App 不需要购买 Developer ID；给别人发下载包时，macOS 会按 Gatekeeper 的规则检查。[Apple：在 Mac 上安全地打开 App](https://support.apple.com/zh-cn/102445)。
+[下载 Mac 预览版](https://github.com/dddzzz123-dz/naidan/releases/tag/macos-v3.0-preview)（Apple 芯片 / Intel）。解压后，把「奶蛋.app」拖进「应用程序」。这是未公证的预览版；如有「无法验证开发者」提示，只在确认下载来源后按 Apple 指引操作。若提示损坏或有害，请不要打开。 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
