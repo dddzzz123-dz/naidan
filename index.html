@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2c284d">
 <meta name="description" content="奶蛋桌宠，Windows 与 macOS 下载。">
-<title>奶蛋</title>
+<title>奶蛋桌宠</title>
 <link rel="icon" type="image/png" href="./pet-still.png">
 <style>
 :root{color-scheme:dark;--ink:#fff4d9;--mute:#d8cde8;--dock:#201d37ed;--yellow:#ffe39c;--lilac:#d6c8ff;font:16px/1.4 system-ui,"Microsoft YaHei",sans-serif}
@@ -22,7 +22,7 @@ main{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;backg
 .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:3;padding:clamp(15px,3.3vw,34px) clamp(16px,4vw,54px)}
 h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09em;text-shadow:0 3px 28px #221438aa}
 .pause{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#211b39ab;color:var(--ink);border:1px solid #eddffc60;cursor:pointer;font:700 15px/1 system-ui}
-.pause[hidden]{display:none}
+.controls{display:flex;gap:8px}.pause[hidden]{display:none}#music[aria-pressed="true"]{color:#211b39;background:#ffe39c}.pet canvas{transform-origin:50% 87%}
 .dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));width:min(calc(100% - 25px),352px);text-align:center;padding:10px 12px 6px;background:var(--dock);border:1px solid #eddaff61;border-radius:24px;box-shadow:0 10px 48px #25193673;backdrop-filter:blur(14px)}
 .platforms{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .platforms a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border:1px solid #fff5;border-radius:13px;color:#201832;text-decoration:none;font-weight:810;font-size:clamp(14px,3.5vw,16px);transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
@@ -54,7 +54,7 @@ h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09e
 <path fill="#514167" d="M0 196Q190 133 342 202T730 187T1135 181T1440 146V340H0Z"/>
 <path fill="#3a3154" d="M0 256Q234 192 400 241T740 249T1130 238T1440 209V340H0Z"/>
 </svg></div>
-<header class="top"><h1>奶蛋</h1><button type="button" id="pause" class="pause" title="暂停奶蛋" aria-label="暂停奶蛋" hidden>Ⅱ</button></header>
+<header class="top"><h1>奶蛋桌宠</h1><div class="controls"><button type="button" id="music" class="pause" title="听奶蛋唱歌" aria-label="听奶蛋唱歌" aria-pressed="false">♫</button><button type="button" id="pause" class="pause" title="暂停奶蛋" aria-label="暂停奶蛋" hidden>Ⅱ</button></div></header>
 <div class="space" id="space">
 <div id="shadow" class="shadow" aria-hidden="true"></div>
 <button class="pet" id="pet" type="button" aria-label="逗逗奶蛋">
@@ -73,6 +73,6 @@ h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09e
 <textarea class="fallback" id="fallback" aria-label="安装指令" rows="4" hidden readonly></textarea>
 </div>
 </main>
-<script defer src="./desktop-pet.js"></script>
+<audio id="song" src="./naidan-public-1.0.5.wav" preload="none"></audio><script defer src="./desktop-pet.js?v=public-music-105"></script>
 </body>
 </html>
