@@ -50,15 +50,47 @@
    shadow.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(scenery.y1+scenery.ph*.36)+'px,0) scale('+(1-gap/Math.max(260,scenery.height)*.55).toFixed(2)+')';
    shadow.style.opacity=(.35*(1-Math.min(.92,gap/Math.max(180,scenery.height*.65)))).toFixed(2);
  }
+ function drawListening(seconds){
+   const phase=seconds/beat*Math.PI;
+   const duration=Number.isFinite(song.duration)?song.duration:33;
+   const easeMusic=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+   const gain=easeMusic(seconds/.22)*easeMusic((duration-seconds)/.37);
+   const lean=(Math.cos(phase)+.055*Math.cos(phase*3))*gain;
+   const bob=2.8*Math.pow(.5-.5*Math.cos(phase*2),2)*gain;
+   ctx.clearRect(0,0,192,208);
+   const listenRow=3*208;
+   function drawStrip(y,h,x,width){
+     const weight=easeMusic((174-y)/133);
+     const dx=13.6*lean*weight;
+     const py=y+bob*weight;
+     const nextY=y+h+bob*easeMusic((174-y-h)/133);
+     ctx.drawImage(base,x,listenRow+y,width,h,x+dx,py,width,nextY-py+.12);
+   }
+   for(let y=0;y<208;y+=2){
+     if(y>=80&&y<98){drawStrip(y,2,0,15);drawStrip(y,2,31,161);}
+     else drawStrip(y,2,0,192);
+   }
+   const hits=[0,1,4,5,8,9,12,13,14,16,17,18,20,21,22,24,25,26,27,28,29,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,68,69,72,73,76,77,80,81,82,83,84,88,89,90,91,92];
+   ctx.save();
+   ctx.font='bold 15px system-ui';
+   for(let i=0;i<hits.length;i++){
+     const age=seconds-hits[i]*beat*.5;if(age<0||age>=1.04)continue;
+     const t=age/1.04, side=i%2===0?-1:1;
+     ctx.globalAlpha=Math.min(1,t*12,(1-t)*3)*gain;
+     ctx.fillStyle=i%3===0?'#ffe2a1':'#e9d4ff';
+     ctx.fillText(i%3===0?'♫':'♪',96+side*(62+t*15)-5,81-t*48+(i%3)*8);
+   }
+   ctx.restore();
+   art.style.transform='';
+   last='listening-live';
+   pet.dataset.action='listen';
+ }
+
  function frame(name,elapsed){
    const [img,row,count,fps]=states[name];
    let col=Math.floor(elapsed/fps)%count;
    if(name==='idle')col=[0,0,0,0,0,1,2,3,4,5,0,0,0,0,0,0,0,0,0,0,0][Math.floor(elapsed/145)%21];
-   if(name==='listen'&&playing&&!prefs.matches){
-     const phase=song.currentTime/beat*Math.PI;
-     col=Math.round((1+Math.sin(phase))*2.5);
-     art.style.transform='rotate('+(Math.sin(phase)*4.5).toFixed(2)+'deg)';
-   }else{art.style.transform='';}
+   if(name==='listen'&&playing&&!prefs.matches){drawListening(song.currentTime);return;}
    const flip=img===motion&&name.startsWith('fly')&&face<0;
    const key=name+col+':'+flip;
    if(key===last)return;
@@ -91,7 +123,7 @@
    mode=name;task=null;began=t;
    const [,,n,ms]=states[name];
    next=t+n*ms*(name==='listen'||name==='sleep'?2:1)+450;
-   bubble.textContent=name==='listen'?'♫':'';
+   bubble.textContent=name==='listen'&&!playing?'♫':'';
    if(!running)frame(name,ms*2);
  }
  function route(t){
