@@ -184,5 +184,5 @@
  const copy=$('copy'), fallback=$('fallback'), announce=$('announce');
  const prompt='请帮我安装奶蛋桌宠。判断本机是 Windows 还是 macOS，从 https://dddzzz123-dz.github.io/naidan/ 的对应按钮找到公开 GitHub 发布包。核对仓库 dddzzz123-dz/naidan、版本和 SHA-256（如有），运行前把文件告诉我并等我确认。不需要管理员权限；遇到安全提示就停下说明，不要关闭安全防护或绕过提示。';
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(prompt);fallback.hidden=true;copy.textContent='已复制';announce.textContent='安装指令已复制';setTimeout(()=>copy.textContent='复制指令给 Agent',1600);}catch{fallback.hidden=false;fallback.value=prompt;fallback.focus();fallback.select();}});
- fetch('https://api.github.com/repos/dddzzz123-dz/naidan/releases/latest',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(r=>{const a=r?.assets?.find(x=>/^Naidan-Windows-.*\.exe$/i.test(x.name));if(a?.browser_download_url.startsWith('https://github.com/dddzzz123-dz/naidan/releases/download/')) $('win').href=a.browser_download_url;}).catch(()=>{});
+ fetch('https://api.github.com/repos/dddzzz123-dz/naidan/releases/latest',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(r=>{const a=r?.assets?.find(x=>/^Naidan-Setup-v\d+\.\d+\.\d+\.cmd$/i.test(x.name))||r?.assets?.find(x=>/^Naidan-Windows-.*\.exe$/i.test(x.name));if(a?.browser_download_url.startsWith('https://github.com/dddzzz123-dz/naidan/releases/download/')) $('win').href=a.browser_download_url;}).catch(()=>{});
 })();
