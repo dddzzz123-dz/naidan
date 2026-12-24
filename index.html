@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2c284d">
-<meta name="description" content="奶蛋桌宠，Windows 与 macOS 下载。">
+<meta name="description" content="奶蛋桌宠，Windows 下载，Mac 敬请期待。">
 <title>奶蛋桌宠</title>
 <link rel="icon" type="image/png" href="./pet-still.png">
 <style>
@@ -25,10 +25,10 @@ h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09e
 .controls{display:flex;gap:8px}.pause[hidden]{display:none}#music[aria-pressed="true"]{color:#211b39;background:#ffe39c}.pet canvas{transform-origin:50% 87%}
 .dock{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));width:min(calc(100% - 25px),352px);text-align:center;padding:10px 12px 6px;background:var(--dock);border:1px solid #eddaff61;border-radius:24px;box-shadow:0 10px 48px #25193673;backdrop-filter:blur(14px)}
 .platforms{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.platforms a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border:1px solid #fff5;border-radius:13px;color:#201832;text-decoration:none;font-weight:810;font-size:clamp(14px,3.5vw,16px);transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
+.platforms a,.platforms button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border:1px solid #fff5;border-radius:13px;color:#201832;text-decoration:none;font-family:inherit;font-weight:810;font-size:clamp(14px,3.5vw,16px);transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
 .platforms a:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .platforms a:active{transform:translateY(1px)}
-.win{background:var(--yellow)}.mac{background:var(--lilac)}
+.win{background:var(--yellow)}.platforms button:disabled{background:#b9add4;color:#4e4662;cursor:default;opacity:.8}
 .platforms svg{width:17px;height:17px;flex:none;fill:currentColor}
 .platforms small{font-size:10px;font-weight:680}
 .copy{min-height:38px;margin-top:1px;padding:3px 12px;color:var(--mute);border:0;background:none;font:inherit;font-size:13px;cursor:pointer;text-underline-offset:4px}
@@ -66,13 +66,13 @@ h1{margin:0;font-size:clamp(27px,4.5vw,48px);font-weight:900;letter-spacing:.09e
 <div id="dock" class="dock">
 <nav class="platforms" aria-label="下载奶蛋">
 <a class="win" id="win" href="https://github.com/dddzzz123-dz/naidan/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5 11 2v9H2zm10 7.5V1.9L22 0v11zM2 12h9v10L2 20.5zm10 0h10v12l-10-1.8z"/></svg>Windows</a>
-<a class="mac" href="https://github.com/dddzzz123-dz/naidan/releases/tag/macos-v3.0-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 3.8c.6-.7 1.1-1.9 1-3-1 .1-2.2.7-2.9 1.5-.7.8-1.2 1.8-1.1 2.9 1.1.1 2.2-.6 3-1.4zM19.6 12.4c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 7 1.2 9.3.8 1.2 1.8 2.5 3 2.4 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.9-1.1-2.9-4z" transform="translate(-3 1)"/></svg>Mac <small>预览</small></a>
+<button type="button" class="mac" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 3.8c.6-.7 1.1-1.9 1-3-1 .1-2.2.7-2.9 1.5-.7.8-1.2 1.8-1.1 2.9 1.1.1 2.2-.6 3-1.4zM19.6 12.4c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 7 1.2 9.3.8 1.2 1.8 2.5 3 2.4 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.9-1.1-2.9-4z" transform="translate(-3 1)"/></svg>Mac <small>敬请期待</small></button>
 </nav>
 <button id="copy" type="button" class="copy">复制指令给 Agent</button>
 <span class="sr" id="announce" role="status"></span>
 <textarea class="fallback" id="fallback" aria-label="安装指令" rows="4" hidden readonly></textarea>
 </div>
 </main>
-<audio id="song" src="./toy-marimba.wav" preload="none"></audio><script defer src="./desktop-pet.js?v=windows-3.2.17"></script>
+<audio id="song" src="./toy-marimba.wav" preload="none"></audio><script defer src="./desktop-pet.js?v=windows-3.2.17-mac-coming-soon"></script>
 </body>
 </html>
